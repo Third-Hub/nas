@@ -225,7 +225,6 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 &lt;div class=&quot;r&quot;&gt;&lt;button id=&quot;lsv&quot;&gt;저장&lt;/button&gt;&lt;button class=&quot;s&quot; id=&quot;lsh&quot;&gt;공유&lt;/button&gt;&lt;button class=&quot;s&quot; id=&quot;lcp&quot;&gt;내용 복사&lt;/button&gt;&lt;/div&gt;
 &lt;div id=&quot;lgm&quot; style=&quot;font-size:13px;color:var(--mu)&quot;&gt;&lt;/div&gt;
 &lt;div id=&quot;pw&quot; style=&quot;font-size:12px;color:var(--mu);margin-top:6px&quot;&gt;&lt;/div&gt;
-&lt;details style=&quot;margin-top:8px&quot;&gt;&lt;summary style=&quot;cursor:pointer;font-size:13px;color:var(--mu)&quot;&gt;최근 기록 보기&lt;/summary&gt;&lt;div id=&quot;lgl&quot; style=&quot;font-size:12px;white-space:pre-wrap;margin-top:6px&quot;&gt;&lt;/div&gt;&lt;/details&gt;
 &lt;button class=&quot;s&quot; id=&quot;ld&quot; style=&quot;margin-top:8px;font-size:13px;padding:6px&quot;&gt;내보낸 기록 지우기&lt;/button&gt;&lt;/details&gt;
 &lt;details class=&quot;c&quot;&gt;&lt;summary style=&quot;cursor:pointer;color:var(--mu);font-size:13px&quot;&gt;변경 내역&lt;/summary&gt;&lt;div style=&quot;font-size:13px;color:var(--mu);margin-top:6px&quot;&gt;
 &lt;b&gt;v2.2.2&lt;/b&gt; PHP 컨테이너의 NAS HTTPS(TCP 15001) 접근 허용 및 부팅 시 자동 등록 스크립트 적용(재부팅 후 확인 예정)&lt;br&gt;
@@ -733,7 +732,6 @@ function lgUI(){
   const all=LG('log')||[];let changed=false;all.forEach(e=&gt;{if(!e.uid){e.uid=makeUid();changed=true}});if(changed)LS('log',all);
   const a=getAuth(),L=a?all.filter(e=&gt;e.name===a.name&amp;&amp;String(e.car||'')===String(a.car)):all,ym=stamp().slice(0,7);
   $('lgs').textContent=`이번 달 ${L.filter(e=&gt;e.ts.startsWith(ym)).length}건 · 미내보냄 ${L.filter(e=&gt;!e.x).length}건`;
-  $('lgl').textContent=L.slice(-15).reverse().map(e=&gt;`${e.ts.slice(5,16)} ${e.t==='move'?'이동':'원가'} ${e.text.replace(/\n/g,' / ')}`).join('\n')||'기록 없음';
   renderRecordManager();
 }
 function buildLog(fmt){
