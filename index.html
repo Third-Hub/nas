@@ -175,7 +175,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div id="pw1" hidden style="margin-bottom:8px"><select id="ws" style="margin-bottom:8px"></select><div id="wl"></div></div>
 <div id="pw2" hidden style="margin-bottom:8px"><input id="wt" placeholder="품목 / 기관 (예: KCS)"></div>
 <div id="pc" hidden style="margin-bottom:8px"><select id="cs" style="margin-bottom:8px"></select><div class="r"><input id="cgt" inputmode="decimal" placeholder="톤수 (예: 2.5)" style="flex:0 0 110px"><textarea id="cgo" placeholder="기관 (한 줄에 하나)" style="min-height:64px"></textarea></div></div>
-<input id="nx" list="dl" placeholder="다음 목적지" style="margin-bottom:8px"><datalist id="dl"></datalist>
+<input id="nx" list="dlNext" placeholder="다음 목적지" style="margin-bottom:8px"><datalist id="dl"></datalist><datalist id="dlNext"></datalist>
 <input id="cu" placeholder="직접 입력할 문구 (예: 복귀중 주유하겠습니다.)" style="margin-bottom:8px" hidden>
 <textarea id="out"></textarea>
 <div id="kw2" style="font-size:13px"></div>
@@ -190,7 +190,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <input id="cl" list="dl" placeholder="수요처 / 장소"></div>
 <div class="c"><h2>2. 식사 (금액 = 총액, 괄호 = 인원)</h2><div id="ml"></div></div>
 <div class="c"><h2>3. 숙박 · 주차 · 계근 · 지사지원</h2>
-<div class="r"><input id="ho" inputmode="numeric" placeholder="숙박비 총액 (원)"><select id="hn" style="flex:0 0 90px"></select></div>
+<div class="r"><input id="ho" inputmode="numeric" placeholder="숙박비 총액 (원)"><select id="hn" style="flex:0 0 82px"></select><select id="hday" style="flex:0 0 82px" aria-label="숙박 일수"></select></div>
 <div class="r"><input id="pk" inputmode="numeric" placeholder="주차비 (원)"><input id="pkn" inputmode="numeric" placeholder="대수" style="flex:0 0 80px"></div>
 <div class="r"><input id="wg" inputmode="numeric" placeholder="계량비 (원)"><input id="wgn" inputmode="numeric" placeholder="대수" style="flex:0 0 80px"></div>
 <select id="js" style="margin-bottom:8px"></select>
@@ -349,9 +349,10 @@ function load(db,label,keep){
   fillNames();updateQueryLabel();
 }
 const cur=()=>DB[$('sh').value]||{rows:[],roster:[]};
-function names(){const s=new Set(LG('xn')||[]);cur().roster.forEach(x=>s.add(x.name));cur().rows.forEach(r=>r.p.forEach(x=>x&&s.add(x)));return[...s]}
+function names(){const extra=new Set([...(LG('wm_extra_names')||[]),...extraValues()]),s=new Set((LG('xn')||[]).filter(x=>!extra.has(x)));cur().roster.forEach(x=>{if(!extra.has(x.name))s.add(x.name)});cur().rows.forEach(r=>r.p.forEach(x=>x&&!extra.has(x)&&s.add(x)));return[...s]}
 function fill2(v){$('nm2').innerHTML='<option value="">(2번째 인원 없음)</option>'+names().map(x=>`<option>${x}</option>`).join('')+NEW;$('nm2').value=v||''}
-function extraValues(){return (LG('wm_extra_names')||[]).filter(x=>typeof x==='string')}
+let currentExtraNames=[];
+function extraValues(){return currentExtraNames}
 function renderExtraPeople(){
   document.querySelectorAll('.extra-person').forEach(x=>x.remove());
 }
@@ -396,6 +397,42 @@ function stops(){
     if(ps.length<2)return;const at=ST.indexOf(ps[0]);ST.splice(at,0,mk(ps));ps.forEach(p=>ST.splice(ST.indexOf(p),1))});
   const ord=(LG('ord')||{})[key];
   if(ord)ST.sort((a,b)=>(ord.indexOf(a.raw)<0?999:ord.indexOf(a.raw))-(ord.indexOf(b.raw)<0?999:ord.indexOf(b.raw)));
+  const regionOf=o=>{
+    const i=o.indexOf(' - ');
+    return i>0?o.slice(i+3).trim():o.trim();
+  };
+  const addedDest=new Set();
+  rows.forEach(x=>{
+    if(!x.org)return;
+    const sep=x.org.indexOf(' - ');
+    if(sep<1)return;
+    const orgName=x.org.slice(0,sep).trim();
+    const baseRegion=x.org.slice(sep+3).trim();
+    const sourceIndex=ST.findIndex(s=>s.raw===x.org||s.raw.split('+').includes(x.org));
+    if(sourceIndex<0)return;
+    const head=(x.note||'').split('/')[0];
+    const regions=[...new Set(head.split(',').map(v=>v.trim().replace(/\d+$/,'').trim()).filter(v=>/^[가-힣]{2,4}$/.test(v)))];
+    let insertAt=sourceIndex+1;
+    while(insertAt<ST.length&&regionOf(ST[insertAt].org)===baseRegion)insertAt++;
+    regions.forEach(region=>{
+      if(region===baseRegion||addedDest.has(region))return;
+      if(ST.some(s=>regionOf(s.org)===region)){
+        if(regionOf(ST[insertAt-1]?.org||'')===region)return;
+        return;
+      }
+      ST.splice(insertAt,0,{
+        raw:'K:'+x.org+':'+region,
+        org:orgName+' - '+region,
+        n:['엑셀 비고 추가 목적지'],
+        e:x.eno||'',
+        st:''
+      });
+      addedDest.add(region);
+      insertAt++;
+    });
+  });
+  const nextOpts=new Set(ST.map(s=>s.org));
+  $('dlNext').innerHTML=[...nextOpts].map(x=>`<option value="${x}">`).join('');
   idx=0;ARR=false;list();pick();
 }
 const loc=o=>{const i=o.indexOf(' - ');return i>0?o.slice(i+3):''};
@@ -482,7 +519,7 @@ function autoEn(){
   return ST[idx+1]?'이동':'복귀하겠습니다.';
 }
 function done(en0){
-  const r=LG('rep')||{},k=repKey();r[k]=(r[k]||0)+1;LS('rep',r);enManual=false;
+  const r=LG('rep')||{},k=repKey();r[k]=(r[k]||0)+1;LS('rep',r);enManual=false;currentExtraNames=[];
   if(en0==='이동'&&ST[idx+1]){idx++;ARR=false;$('km').value='';list();pick()}
   else{enOpts(autoEn());compose()}
 }
@@ -541,14 +578,16 @@ $('xb').onclick=()=>{
     v=pad(v);const x=LG('xc')||[];if(!x.includes(v)){x.push(v);LS('xc',x)}
     fillCar(v);const c=LG('cars')||{};c[$('nm').value]=v;LS('cars',c);
   }else{
-    const x=LG('xn')||[];if(!x.includes(v)){x.push(v);LS('xn',x)}
+    if(XK==='nm'||XK==='nm2'){
+      const x=LG('xn')||[];if(!x.includes(v)){x.push(v);LS('xn',x)}
+    }
     if(XK==='nm'){fillNames(v)}
     else if(XK==='nm2'){fill2(v)}
     else{
       const a=extraValues();
       if(XK==='extra')a.push(v);
       else a[Number(XK.split(':')[1])]=v;
-      LS('wm_extra_names',a);XK='extra';
+      currentExtraNames=a;XK='extra';
     }
   }
   XK='extra';
@@ -608,17 +647,18 @@ const ML=[['a','아침'],['d','저녁'],['n','야식']];
 const PN=[...Array(10)].map((_,i)=>`<option value="${i+1}">${i+1}명</option>`).join('');
 const dp=()=>[$('nm').value,$('nm2').value,...extraValues()].filter(Boolean).length||1;
 const newB=loc=>{const n=dp(),m={};ML.forEach(([k])=>m[k]={s:'',x:'',n});
-  return{loc:loc||'',m,ho:'',hn:n,pk:'',pkn:'',wg:'',wgn:'',js:'0',et:'',yk:true,dirty:false}};
+  return{loc:loc||'',m,ho:'',hn:n,hday:1,pk:'',pkn:'',wg:'',wgn:'',js:'0',et:'',yk:true,dirty:false}};
 var B=[newB('')],bi=0,dT=false;
 $('hn').innerHTML=PN;
+$('hday').innerHTML=[1,2,3,4].map(i=>`<option value="${i}">${i}박</option>`).join('');
 $('js').innerHTML='<option value="0">지사지원 없음</option>'+[1,2,3].map(i=>`<option value="${i}">지사지원 ${i}명</option>`).join('');
 ML.forEach(([k,l])=>$('ml').insertAdjacentHTML('beforeend',`<div class="mr"><b>${l}</b><input id="x_${k}" inputmode="numeric" placeholder="총액 (원)"><select id="n_${k}" style="flex:0 0 76px">${PN}</select><button id="z_${k}">없음</button></div>`));
 $('x_d').closest('.mr').insertAdjacentHTML('afterend','<label style="display:block;font-size:14px;margin:-2px 0 10px 40px"><input type="checkbox" id="yk" checked style="width:auto;margin-right:6px">저녁에 야식 포함 (한 줄로 표시)</label>');
 const F=['pk','pkn','wg','wgn','js','et'];
 function bSave(){const b=B[bi];b.loc=$('cl').value;ML.forEach(([k])=>b.m[k]={s:$('z_'+k).classList.contains('on')?'0':'',x:$('x_'+k).value,n:+$('n_'+k).value});
-  b.ho=$('ho').value;b.hn=+$('hn').value;F.forEach(i=>b[i]=$(i).value);b.yk=$('yk').checked}
+  b.ho=$('ho').value;b.hn=+$('hn').value;b.hday=+$('hday').value||1;F.forEach(i=>b[i]=$(i).value);b.yk=$('yk').checked}
 function bLoad(){const b=B[bi];$('cl').value=b.loc;ML.forEach(([k])=>{const m=b.m[k];$('z_'+k).classList.toggle('on',m.s==='0');$('x_'+k).disabled=m.s==='0';$('x_'+k).value=m.x;$('n_'+k).value=m.n});
-  $('ho').value=b.ho;$('hn').value=b.hn;F.forEach(i=>$(i).value=b[i]);$('yk').checked=b.yk}
+  $('ho').value=b.ho;$('hn').value=b.hn;$('hday').value=b.hday||1;F.forEach(i=>$(i).value=b[i]);$('yk').checked=b.yk}
 function bt(){
   $('bt').innerHTML=B.map((_,i)=>`<button data-i="${i}" class="${i===bi?'on':''}">수요처 ${i+1}</button>`).join('')+(B.length<4?'<button data-a="add">＋ 추가</button>':'')+(B.length>1?'<button data-a="del">삭제</button>':'');
   $('bt').querySelectorAll('button').forEach(x=>x.onclick=()=>{bSave();const a=x.dataset.a;
@@ -634,7 +674,7 @@ function comp(){
     const M=b.m,offN=b.yk&&M.d.s!=='0'&&dg(M.d.x)>0;
     const line=(l,m,sf)=>m.s==='0'?`${l} 없음`:dg(m.x)?`${l}${sf||''} ${fm(m.x)}원 (${m.n}명)`:'';
     [line('아침',M.a),line('저녁',M.d,offN?' (야식 포함)':''),offN?'':line('야식',M.n)].forEach(x=>x&&t.push(x));
-    if(b.ho.trim())t.push(`숙박비 ${fm(b.ho)}원 (${b.hn}명)`);
+    if(b.ho.trim())t.push(`숙박비 ${fm(b.ho)}원 (${b.hn}명, ${b.hday||1}박)`);
     [['pk','pkn','주차비'],['wg','wgn','계량비']].forEach(([a,c,n])=>{if(b[a].trim())t.push(`${n} ${fm(b[a])}원${b[c].trim()?` (${b[c].trim()}대)`:''}`)});
     if(+b.js)t.push(`지사지원 (${b.js}명)`);
     if(b.et.trim())t.push(b.et.trim());
@@ -648,7 +688,7 @@ function syncCost(){
 }
 function tab(n){$('p1').hidden=n!==1;$('p2').hidden=n!==2;$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);LS('tab',n);if(n===2)syncCost()}
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
-['cd','cl','ho','hn','yk',...F,...ML.flatMap(([k])=>['n_'+k,'x_'+k])].forEach(i=>$(i).oninput=$(i).onchange=()=>{
+['cd','cl','ho','hn','hday','yk',...F,...ML.flatMap(([k])=>['n_'+k,'x_'+k])].forEach(i=>$(i).oninput=$(i).onchange=()=>{
   if(i==='cd')dT=true;else B[bi].dirty=true;comp()});
 ML.forEach(([k])=>$('z_'+k).onclick=()=>{const z=$('z_'+k);z.classList.toggle('on');$('x_'+k).disabled=z.classList.contains('on');B[bi].dirty=true;comp()});
 $('ccp').onclick=async()=>{try{await navigator.clipboard.writeText($('co').value)}catch(e){$('co').select();document.execCommand('copy')}
