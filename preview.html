@@ -152,6 +152,15 @@ textarea{min-height:90px}#out{min-height:70px}.rw{display:flex;justify-content:s
 .fileRow #fi{display:block;flex:1 1 0;min-width:0;margin:0;padding:0;font-size:12px!important;color:var(--mu);white-space:nowrap;overflow-x:auto;overflow-y:hidden;text-overflow:clip;-webkit-overflow-scrolling:touch}
 .fileRow #nb{flex:0 0 auto;width:auto;white-space:nowrap;padding:10px 9px;font-size:12px}
 \n
+.excel-title{align-items:center;gap:8px}
+.excel-title #pickFile{flex:0 0 auto;width:auto;white-space:nowrap;padding:8px 10px;font-size:12px}
+.excel-title #f[hidden]{display:none!important}
+.fileRow{display:flex;align-items:center;gap:7px;width:100%;margin:0 0 8px}
+.fileRow .autoTag{flex:0 0 auto;padding:4px 7px;border:1px solid var(--bd);border-radius:6px;color:var(--mu);font-size:11px;white-space:nowrap}
+.fileRow #fi{flex:1 1 0;min-width:0;overflow-x:auto;white-space:nowrap;font-size:12px!important;color:var(--mu);margin:0;padding:0}
+.fileRow #nb{flex:0 0 auto;width:auto;white-space:nowrap;padding:8px 9px;font-size:12px}
+@media(max-width:360px){.excel-title #pickFile{padding:7px 7px;font-size:11px}.fileRow{gap:5px}.fileRow .autoTag{padding:4px 5px}}
+
 /* v2.2.2: extra-name row fit adjustment */
 .profileRow select{flex:.92 1 0}
 .profileRow #xr{flex:1.24 1 0}
@@ -165,9 +174,9 @@ textarea{min-height:90px}#out{min-height:70px}.rw{display:flex;justify-content:s
 &lt;div class=&quot;auth-row auth-first&quot;&gt;&lt;input id=&quot;authName&quot; placeholder=&quot;담당자 이름&quot; autocomplete=&quot;name&quot;&gt;&lt;input id=&quot;authCar&quot; placeholder=&quot;차량번호&quot; inputmode=&quot;numeric&quot;&gt;&lt;input id=&quot;authPin&quot; type=&quot;password&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot; placeholder=&quot;개인 PIN 6자리&quot; autocomplete=&quot;current-password&quot;&gt;&lt;button id=&quot;authLogin&quot;&gt;로그인&lt;/button&gt;&lt;/div&gt;
 &lt;div class=&quot;auth-row auth-second&quot; id=&quot;authEnrollRow&quot; hidden&gt;&lt;input id=&quot;authInvite&quot; placeholder=&quot;최초 등록코드 (처음 한 번만)&quot;&gt;&lt;button class=&quot;s&quot; id=&quot;authEnroll&quot;&gt;최초 PIN 등록&lt;/button&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/div&gt;
-&lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;excel-head&quot;&gt;&lt;div class=&quot;excel-title&quot;&gt;&lt;h2&gt;1. 월별&lt;/h2&gt;&lt;input type=&quot;file&quot; id=&quot;f&quot; accept=&quot;.xlsx,.xlsm&quot;&gt;&lt;/div&gt;&lt;div class=&quot;qnav&quot;&gt;&lt;button id=&quot;qdayPrev&quot; type=&quot;button&quot;&gt;−&lt;/button&gt;&lt;div class=&quot;qdate&quot;&gt;&lt;b id=&quot;qdayLabel&quot;&gt;&lt;/b&gt;&lt;/div&gt;&lt;button id=&quot;qdayNext&quot; type=&quot;button&quot;&gt;＋&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;c&quot;&gt;&lt;div class=&quot;excel-head&quot;&gt;&lt;div class=&quot;excel-title&quot;&gt;&lt;h2&gt;1. 월별&lt;/h2&gt;&lt;button id=&quot;pickFile&quot; class=&quot;s&quot; type=&quot;button&quot;&gt;직접 파일 선택&lt;/button&gt;&lt;input type=&quot;file&quot; id=&quot;f&quot; accept=&quot;.xlsx,.xlsm&quot; hidden&gt;&lt;/div&gt;&lt;div class=&quot;qnav&quot;&gt;&lt;button id=&quot;qdayPrev&quot; type=&quot;button&quot;&gt;−&lt;/button&gt;&lt;div class=&quot;qdate&quot;&gt;&lt;b id=&quot;qdayLabel&quot;&gt;&lt;/b&gt;&lt;/div&gt;&lt;button id=&quot;qdayNext&quot; type=&quot;button&quot;&gt;＋&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div id=&quot;nst&quot; hidden&gt;&lt;/div&gt;
-&lt;div class=&quot;r fileRow&quot;&gt;&lt;div id=&quot;fi&quot;&gt;&lt;/div&gt;&lt;button id=&quot;nb&quot; class=&quot;s&quot;&gt;↻ 갱신&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;r fileRow&quot;&gt;&lt;span class=&quot;autoTag&quot;&gt;서버 자동&lt;/span&gt;&lt;div id=&quot;fi&quot;&gt;&lt;/div&gt;&lt;button id=&quot;nb&quot; class=&quot;s&quot;&gt;↻ 갱신&lt;/button&gt;&lt;/div&gt;
 &lt;div class=&quot;r profileRow&quot;&gt;&lt;select id=&quot;car&quot; aria-label=&quot;차량번호&quot;&gt;&lt;/select&gt;&lt;select id=&quot;nm&quot; aria-label=&quot;이름&quot;&gt;&lt;/select&gt;&lt;select id=&quot;nm2&quot; aria-label=&quot;두 번째 이름&quot;&gt;&lt;/select&gt;&lt;div id=&quot;xr&quot; class=&quot;r&quot; style=&quot;margin:0;gap:4px;min-width:0&quot;&gt;&lt;input id=&quot;xi&quot; placeholder=&quot;추가할 이름&quot; style=&quot;min-width:0;padding:8px 5px;font-size:12px&quot;&gt;&lt;button id=&quot;xb&quot; style=&quot;flex:0 0 48px;width:48px;padding:8px 3px;font-size:12px&quot;&gt;추가&lt;/button&gt;&lt;/div&gt;&lt;select id=&quot;sh&quot; aria-label=&quot;월별 자료&quot; hidden&gt;&lt;/select&gt;&lt;/div&gt;&lt;/div&gt;
 
 &lt;div class=&quot;tabs&quot;&gt;&lt;button id=&quot;t1&quot; class=&quot;on&quot;&gt;업무이동&lt;/button&gt;&lt;button id=&quot;t2&quot;&gt;원가산정&lt;/button&gt;&lt;/div&gt;
@@ -583,6 +592,7 @@ function compose(){
   const end=en==='이동'?`${nx||'(다음 목적지)'} 이동하겠습니다.`:en==='직접'?$('cu').value.trim():en;
   $('out').value=`${o?o+' '+legacyStatus()+'. ':''}${end}\n${tail}`;
 }
+$('pickFile').onclick=()=&gt;$('f').click();
 $('f').onchange=async e=&gt;{const f=e.target.files[0];if(!f)return;
   try{load(parse(XLSX.read(await f.arrayBuffer(),{type:'array'})),f.name)}catch(x){$('fi').textContent='파일을 읽지 못했습니다: '+x.message}};
 $('sh').onchange=()=&gt;{dT=false;fillNames();if(!$('p2').hidden)syncCost()};
