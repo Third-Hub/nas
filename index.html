@@ -126,8 +126,8 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .fileRow input[type=file]{flex:1 1 0;min-width:0;width:0;padding:8px 4px;font-size:12px}
 .fileRow button{flex:0 0 auto}
 .profileRow{display:flex;gap:5px;align-items:center}
-.profileRow select{flex:1 1 0;min-width:0;width:0;padding:9px 3px;font-size:12px}
-.profileRow #xr{flex:1 1 0}
+.profileRow select{flex:.92 1 0;min-width:0;width:0;padding:9px 3px;font-size:12px}
+.profileRow #xr{flex:1.24 1 0}
 .profileRow #xr input{flex:1 1 0;width:0}
 .profileRow #sh[hidden]{display:none!important}
 
@@ -149,7 +149,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="c"><div class="excel-head"><div class="excel-title"><h2>1. 월별</h2></div><div class="qnav"><button id="qdayPrev" type="button">−</button><div class="qdate"><b id="qdayLabel"></b></div><button id="qdayNext" type="button">＋</button></div></div>
 <div id="nst" hidden></div>
 <div class="r fileRow"><input type="file" id="f" accept=".xlsx,.xlsm"><div id="fi"></div><button id="nb" class="s">↻ 갱신</button></div>
-<div class="r profileRow"><select id="car" aria-label="차량번호"></select><select id="nm" aria-label="이름"></select><select id="nm2" aria-label="두 번째 이름"></select><div id="xr" class="r" style="margin:0;gap:4px;min-width:0"><input id="xi" placeholder="추가할 이름" style="min-width:0;padding:8px 5px;font-size:12px"><button id="xb" style="flex:0 0 48px;width:48px;padding:8px 3px;font-size:12px">추가</button></div><select id="sh" aria-label="월별 자료" hidden></select></div></div>
+<div class="r profileRow"><select id="car" aria-label="차량번호"></select><select id="nm" aria-label="이름"></select><select id="nm2" aria-label="2번째 인원"></select><div id="xr" class="r" style="margin:0;gap:4px;min-width:0"><input id="xi" placeholder="추가할 이름" style="min-width:0;padding:8px 5px;font-size:12px"><button id="xb" style="flex:0 0 48px;width:48px;padding:8px 3px;font-size:12px">추가</button></div><select id="sh" aria-label="월별 자료" hidden></select></div></div>
 
 <div class="tabs"><button id="t1" class="on">업무이동</button><button id="t2">원가산정</button></div>
 <div id="p1">
@@ -350,7 +350,7 @@ function load(db,label,keep){
 }
 const cur=()=>DB[$('sh').value]||{rows:[],roster:[]};
 function names(){const extra=new Set([...(LG('wm_extra_names')||[]),...extraValues()]),s=new Set((LG('xn')||[]).filter(x=>!extra.has(x)));cur().roster.forEach(x=>{if(!extra.has(x.name))s.add(x.name)});cur().rows.forEach(r=>r.p.forEach(x=>x&&!extra.has(x)&&s.add(x)));return[...s]}
-function fill2(v){$('nm2').innerHTML='<option value="">(2번째 인원 없음)</option>'+names().map(x=>`<option>${x}</option>`).join('')+NEW;$('nm2').value=v||''}
+function fill2(v){$('nm2').innerHTML='<option value="">2번째 인원</option>'+names().map(x=>`<option>${x}</option>`).join('')+NEW;$('nm2').value=v||''}
 let currentExtraNames=[];
 function extraValues(){return currentExtraNames}
 function renderExtraPeople(){
