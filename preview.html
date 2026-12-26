@@ -197,7 +197,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 &lt;input id=&quot;nx&quot; list=&quot;dlNext&quot; placeholder=&quot;다음 목적지&quot; style=&quot;margin-bottom:8px&quot;&gt;&lt;datalist id=&quot;dl&quot;&gt;&lt;/datalist&gt;&lt;datalist id=&quot;dlNext&quot;&gt;&lt;/datalist&gt;
 &lt;input id=&quot;cu&quot; placeholder=&quot;직접 입력할 문구 (예: 복귀중 주유하겠습니다.)&quot; style=&quot;margin-bottom:8px&quot; hidden&gt;
 &lt;textarea id=&quot;out&quot;&gt;&lt;/textarea&gt;
-&lt;div id=&quot;kw2&quot; style=&quot;font-size:13px&quot;&gt;&lt;/div&gt;
+
 &lt;div class=&quot;r&quot; style=&quot;margin:8px 0 0&quot;&gt;&lt;button id=&quot;cp&quot;&gt;복사&lt;/button&gt;&lt;button class=&quot;s&quot; id=&quot;sd&quot;&gt;공유&lt;/button&gt;&lt;/div&gt;
 &lt;button class=&quot;s&quot; id=&quot;rs&quot; style=&quot;margin-top:8px;font-size:13px;padding:6px&quot;&gt;오늘 보고 기록 초기화 (출발부터 다시)&lt;/button&gt;&lt;/div&gt;
 
@@ -554,12 +554,12 @@ function pick(){
 const kmh=()=&gt;LG('kmh')||{};
 function chk(){
   const v=$('km').value.trim(),c=$('car').value,p=kmh()[c];let m='',bad=false;
-  if(p){m=`이전 ${p.km}km (${p.d})`;
+  if(p){m=`이전 ${Number(p.km).toLocaleString('en-US')}km (${p.d})`;
     if(/^\d+$/.test(v)){const d=+v-p.km;
-      if(d&lt;=0){m=`⚠ 이전 보고 ${p.km}km (${p.d})보다 ${d===0?'같습니다':'작습니다'}. 계기판을 다시 확인하세요.`;bad=true}
+      if(d&lt;=0){m=`⚠ 이전 보고 ${Number(p.km).toLocaleString('en-US')}km (${p.d})보다 ${d===0?'같습니다':'작습니다'}. 계기판을 다시 확인하세요.`;bad=true}
       else if(String(p.km).length!==v.length){m=`⚠ 자릿수가 이전 ${p.km}km와 다릅니다. 인식 오류인지 확인하세요.`;bad=true}
-      else{m=`이전 ${p.km}km (${p.d}) 대비 +${d}km`;if(d&gt;1000){m+=' ⚠ 증가폭이 큽니다';bad=true}}}}
-  [$('kw'),$('kw2')].forEach(e=&gt;{e.textContent=m;e.style.color=bad?'#d93025':'var(--mu)'});
+      else{m=`이전 ${Number(p.km).toLocaleString('en-US')}km (${p.d}) 대비 +${d.toLocaleString('en-US')}km`;if(d&gt;1000){m+=' ⚠ 증가폭이 큽니다';bad=true}}}}
+  $('kw').textContent=m;$('kw').style.color=bad?'#d93025':'var(--mu)';
   $('kc').hidden=!p;
 }
 function saveKm(){const v=$('km').value.trim(),c=$('car').value;if(!/^\d+$/.test(v)||!c||c==='__new')return;
@@ -568,7 +568,7 @@ function saveKm(){const v=$('km').value.trim(),c=$('car').value;if(!/^\d+$/.test
 $('kc').onclick=()=&gt;{const h=kmh();delete h[$('car').value];LS('kmh',h);chk()};
 function compose(){
   chk();
-  const tail=`-${[$('nm').value,$('nm2').value,...extraValues()].filter(x=&gt;x&amp;&amp;x!=='__new').join(', ')}(${$('car').value==='__new'?'':$('car').value}-${$('km').value.trim()})`,o=$('org').value.trim(),nx=$('nx').value.trim(),en=$('en').value;
+  const tail=`-${[$('nm').value,$('nm2').value,...extraValues()].filter(x=&gt;x&amp;&amp;x!=='__new').join(', ')}(${$('car').value==='__new'?'':$('car').value}-${/^\\d+$/.test($('km').value.trim())?Number($('km').value.trim()).toLocaleString('en-US'):$('km').value.trim()})`,o=$('org').value.trim(),nx=$('nx').value.trim(),en=$('en').value;
   $('cu').hidden=en!=='직접';$('etw').hidden=en!=='복귀예정';
   $('pw1').hidden=en!=='원흥상차';$('pw2').hidden=!(en==='원흥전달'||en==='원흥하차');$('pc').hidden=en!=='화물하차';
   if(en==='복귀예정'&amp;&amp;!$('eta').value)$('eta').value=defEta();
