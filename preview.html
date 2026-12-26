@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WorkMove v2.2.2 화면 미리보기</title>
+<title>WorkMove v2.3 화면 미리보기</title>
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#20252b}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:12px 16px;z-index:2}
@@ -9,12 +9,12 @@ main{max-width:850px;margin:18px auto;padding:0 12px}
 .notice{background:#fff8df;border:1px solid #ead79a;border-radius:10px;padding:12px;margin-bottom:14px;font-size:14px}
 iframe{width:100%;height:85vh;border:1px solid #d5dbe1;border-radius:12px;background:white}
 </style></head>
-<body><header><strong>WorkMove v2.2.2 — 납품 / 완료 선택 분리 미리보기</strong></header>
+<body><header><strong>WorkMove v2.3 — 납품 / 완료 선택 분리 미리보기</strong></header>
 <main><div class="notice">개발 미리보기입니다. 원본 <code>files/index.html</code> 및 운영 저장소 <code>work_move</code>는 변경하지 않았습니다. 실제 데이터 저장·서버 동기화는 연결하지 않은 화면 확인용입니다.</div>
 <iframe title="WorkMove 미리보기" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
-&lt;title&gt;업무이동 문구 v2.2.2&lt;/title&gt;
+&lt;title&gt;업무이동 문구 v2.3&lt;/title&gt;
 &lt;link rel=&quot;manifest&quot; href=&quot;manifest.webmanifest&quot;&gt;
 &lt;meta name=&quot;theme-color&quot; content=&quot;#2b6df6&quot;&gt;
 &lt;link rel=&quot;icon&quot; href=&quot;icon-192.png&quot;&gt;
@@ -161,12 +161,12 @@ textarea{min-height:90px}#out{min-height:70px}.rw{display:flex;justify-content:s
 .fileRow #nb{flex:0 0 auto;width:auto;white-space:nowrap;padding:8px 9px;font-size:12px}
 @media(max-width:360px){.excel-title #pickFile{padding:7px 7px;font-size:11px}.fileRow{gap:5px}.fileRow .autoTag{padding:4px 5px}}
 
-/* v2.2.2: extra-name row fit adjustment */
+/* v2.3: extra-name row fit adjustment */
 .profileRow select{flex:.92 1 0}
 .profileRow #xr{flex:1.24 1 0}
 
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;div style=&quot;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px&quot;&gt;&lt;b&gt;업무이동 문구&lt;/b&gt;&lt;span style=&quot;color:var(--mu);font-size:13px&quot;&gt;v2.2.2&lt;/span&gt;&lt;/div&gt;
+&lt;div style=&quot;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px&quot;&gt;&lt;b&gt;업무이동 문구&lt;/b&gt;&lt;span style=&quot;color:var(--mu);font-size:13px&quot;&gt;v2.3&lt;/span&gt;&lt;/div&gt;
 &lt;button id=&quot;inst&quot; class=&quot;s&quot; hidden style=&quot;margin-bottom:8px&quot;&gt;📲 홈 화면에 앱으로 설치&lt;/button&gt;
 &lt;div id=&quot;authActions&quot;&gt;&lt;span id=&quot;authCompactStatus&quot;&gt;로그인 필요&lt;/span&gt;&lt;button class=&quot;s&quot; id=&quot;authLogout&quot; type=&quot;button&quot; hidden&gt;로그아웃&lt;/button&gt;&lt;/div&gt;
 &lt;div class=&quot;c&quot; id=&quot;authPanel&quot;&gt;
@@ -237,7 +237,7 @@ textarea{min-height:90px}#out{min-height:70px}.rw{display:flex;justify-content:s
 &lt;div id=&quot;pw&quot; style=&quot;font-size:12px;color:var(--mu);margin-top:6px&quot;&gt;&lt;/div&gt;
 &lt;button class=&quot;s&quot; id=&quot;ld&quot; style=&quot;margin-top:8px;font-size:13px;padding:6px&quot;&gt;내보낸 기록 지우기&lt;/button&gt;&lt;/details&gt;
 &lt;details class=&quot;c&quot;&gt;&lt;summary style=&quot;cursor:pointer;color:var(--mu);font-size:13px&quot;&gt;변경 내역&lt;/summary&gt;&lt;div style=&quot;font-size:13px;color:var(--mu);margin-top:6px&quot;&gt;
-&lt;b&gt;v2.2.2&lt;/b&gt; PHP 컨테이너의 NAS HTTPS(TCP 15001) 접근 허용 및 부팅 시 자동 등록 스크립트 적용(재부팅 후 확인 예정)&lt;br&gt;
+&lt;b&gt;v2.3&lt;/b&gt; PHP 컨테이너의 NAS HTTPS(TCP 15001) 접근 허용 및 부팅 시 자동 등록 스크립트 적용(재부팅 후 확인 예정)&lt;br&gt;
 &lt;b&gt;v2.2.1&lt;/b&gt; 인증 화면 간소화: 계정변경 제거, 로그인·로그아웃 화면 정리 및 로그인 시 인증 영역 숨김&lt;br&gt;
 &lt;b&gt;v2.2&lt;/b&gt; 원가산정 날짜 기본값을 다음 영업일로 자동 설정(주말 및 엑셀 공휴일 시트 반영)&lt;br&gt;
 &lt;b&gt;v2.1&lt;/b&gt; GitHub Pages 배포, NAS PIN 인증, 사용자별 JSON 기록 동기화 및 오프라인 대기열 추가&lt;br&gt;
