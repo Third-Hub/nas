@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>업무이동 문구 v2.2.2</title>
+<title>업무이동 문구 v2.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2b6df6">
 <link rel="icon" href="icon-192.png">
@@ -21,7 +21,7 @@ button{background:var(--ac);color:#fff;border:0;font-weight:600}button.s{backgro
 .st{display:block;padding:10px;border:1px solid var(--bd);border-radius:8px;margin-bottom:6px;cursor:pointer}
 .st.on{border-color:var(--ac);outline:2px solid var(--ac)}.st small{display:block;color:var(--mu)}
 .chip{display:inline-block;width:auto;margin:0 6px 6px 0;padding:6px 12px;border-radius:99px;background:var(--bg);color:var(--fg);border:1px solid var(--ac)}
-textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;align-items:center}.hl{border-color:var(--ac)!important;color:var(--ac)!important}.mv{width:auto;padding:4px 10px;display:inline-block;margin:6px 6px 0 0;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--bd)}#m{color:var(--mu);font-size:13px}
+textarea{min-height:90px}#out{min-height:70px}.rw{display:flex;justify-content:space-between;gap:6px;align-items:center}.hl{border-color:var(--ac)!important;color:var(--ac)!important}.mv{width:auto;padding:4px 10px;display:inline-block;margin:6px 6px 0 0;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--bd)}#m{color:var(--mu);font-size:13px}
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin-bottom:6px}
 .tabs button{background:var(--card);color:var(--fg);border:1px solid var(--bd)}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .sg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.sg button{width:auto;flex:1;min-width:80px;background:var(--card);color:var(--fg);border:1px solid var(--bd);padding:8px 6px;font-size:14px}.sg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
@@ -116,6 +116,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .excel-head{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin:0 0 8px}
 .excel-title{display:flex;align-items:baseline;gap:7px;flex:1;min-width:0}
 .excel-title h2{margin:0;white-space:nowrap;flex:0 0 auto}
+.excel-title input[type=file]{flex:0 0 220px;width:220px;min-width:0;padding:7px 2px;font-size:11px}
 .excel-title #fi{display:block;flex:1;min-width:0;max-width:100%;font-size:11px!important;color:var(--mu);white-space:nowrap;overflow-x:auto;overflow-y:hidden;text-overflow:clip;margin:0;-webkit-overflow-scrolling:touch}
 .excel-head .qnav{flex:0 0 auto;min-width:0}
 #sh{display:none!important}
@@ -138,12 +139,21 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 .fileRow #fi{display:block;flex:1 1 0;min-width:0;margin:0;padding:0;font-size:12px!important;color:var(--mu);white-space:nowrap;overflow-x:auto;overflow-y:hidden;text-overflow:clip;-webkit-overflow-scrolling:touch}
 .fileRow #nb{flex:0 0 auto;width:auto;white-space:nowrap;padding:10px 9px;font-size:12px}
 \n
-/* v2.2.2: extra-name row fit adjustment */
+.excel-title{align-items:center;gap:8px}
+.excel-title #pickFile{flex:0 0 auto;width:auto;white-space:nowrap;padding:8px 10px;font-size:12px}
+.excel-title #f[hidden]{display:none!important}
+.fileRow{display:flex;align-items:center;gap:7px;width:100%;margin:0 0 8px}
+.fileRow .autoTag{flex:0 0 auto;padding:4px 7px;border:1px solid var(--bd);border-radius:6px;color:var(--mu);font-size:11px;white-space:nowrap}
+.fileRow #fi{flex:1 1 0;min-width:0;overflow-x:auto;white-space:nowrap;font-size:12px!important;color:var(--mu);margin:0;padding:0}
+.fileRow #nb{flex:0 0 auto;width:auto;white-space:nowrap;padding:8px 9px;font-size:12px}
+@media(max-width:360px){.excel-title #pickFile{padding:7px 7px;font-size:11px}.fileRow{gap:5px}.fileRow .autoTag{padding:4px 5px}}
+
+/* v2.3: extra-name row fit adjustment */
 .profileRow select{flex:.92 1 0}
 .profileRow #xr{flex:1.24 1 0}
 
 </style></head><body>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.2.2</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>업무이동 문구</b><span style="color:var(--mu);font-size:13px">v2.3</span></div>
 <button id="inst" class="s" hidden style="margin-bottom:8px">📲 홈 화면에 앱으로 설치</button>
 <div id="authActions"><span id="authCompactStatus">로그인 필요</span><button class="s" id="authLogout" type="button" hidden>로그아웃</button></div>
 <div class="c" id="authPanel">
@@ -151,9 +161,9 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="auth-row auth-first"><input id="authName" placeholder="담당자 이름" autocomplete="name"><input id="authCar" placeholder="차량번호" inputmode="numeric"><input id="authPin" type="password" inputmode="numeric" maxlength="6" placeholder="개인 PIN 6자리" autocomplete="current-password"><button id="authLogin">로그인</button></div>
 <div class="auth-row auth-second" id="authEnrollRow" hidden><input id="authInvite" placeholder="최초 등록코드 (처음 한 번만)"><button class="s" id="authEnroll">최초 PIN 등록</button></div>
 </div></div>
-<div class="c"><div class="excel-head"><div class="excel-title"><h2>1. 월별</h2></div><div class="qnav"><button id="qdayPrev" type="button">−</button><div class="qdate"><b id="qdayLabel"></b></div><button id="qdayNext" type="button">＋</button></div></div>
+<div class="c"><div class="excel-head"><div class="excel-title"><h2>1. 월별</h2><button id="pickFile" class="s" type="button">직접 파일 선택</button><input type="file" id="f" accept=".xlsx,.xlsm" hidden></div><div class="qnav"><button id="qdayPrev" type="button">−</button><div class="qdate"><b id="qdayLabel"></b></div><button id="qdayNext" type="button">＋</button></div></div>
 <div id="nst" hidden></div>
-<div class="r fileRow"><input type="file" id="f" accept=".xlsx,.xlsm"><div id="fi"></div><button id="nb" class="s">↻ 갱신</button></div>
+<div class="r fileRow"><span class="autoTag">서버 자동</span><div id="fi"></div><button id="nb" class="s">↻ 갱신</button></div>
 <div class="r profileRow"><select id="car" aria-label="차량번호"></select><select id="nm" aria-label="이름"></select><select id="nm2" aria-label="두 번째 이름"></select><div id="xr" class="r" style="margin:0;gap:4px;min-width:0"><input id="xi" placeholder="추가할 이름" style="min-width:0;padding:8px 5px;font-size:12px"><button id="xb" style="flex:0 0 48px;width:48px;padding:8px 3px;font-size:12px">추가</button></div><select id="sh" aria-label="월별 자료" hidden></select></div></div>
 
 <div class="tabs"><button id="t1" class="on">업무이동</button><button id="t2">원가산정</button></div>
@@ -165,14 +175,15 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div id="cm" style="color:var(--mu);font-size:13px"></div>
 </div>
 
-<div class="c"><h2>3. 계기판 km</h2>
+<div class="c">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><div style="display:flex;align-items:baseline;gap:7px;min-width:0"><h2 style="margin:0;white-space:nowrap">3. 계기판 km</h2><span aria-hidden="true" style="display:inline-block;width:1px;height:14px;background:var(--bd);flex:0 0 1px"></span><span id="kw" style="font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0"></span></div><button class="s" id="kc" hidden style="width:auto;padding:4px 10px;font-size:13px;white-space:nowrap">이 차량 km 기록 삭제</button></div>
 <div class="r"><input id="km" inputmode="numeric" placeholder="계기판 km"><button class="s" id="cam" style="flex:0 0 90px">📷 촬영</button><button class="s" id="alb" style="flex:0 0 90px">🖼 앨범</button></div>
 <input type="file" id="ph" accept="image/*" capture="environment" hidden><input type="file" id="ph2" accept="image/*" hidden>
 <div id="ch"></div><div id="m" style="color:var(--mu);font-size:13px"></div>
-<div id="kw" style="font-size:13px;margin-top:6px"></div><button class="s" id="kc" hidden style="width:auto;padding:4px 10px;font-size:13px;margin-top:6px">이 차량 km 기록 삭제</button></div>
+</div>
 
 <div class="c"><h2>4. 문구 (아래 칸은 직접 수정도 가능)</h2>
-<div class="r"><input id="org" placeholder="완료한 곳 (비우면 문구만)"><select id="stt" style="flex:0 0 110px"><option>납품 완료</option><option>설치 완료</option><option>회수 완료</option><option>전달 완료</option><option>AS 완료</option></select></div>
+<div class="r"><input id="org" placeholder="완료한 곳 (비우면 문구만)"><select id="deliveryType" aria-label="납품 유형" style="flex:1"><option>납품</option><option>설치</option><option>일부 설치</option><option>회수</option><option>전달</option><option>AS</option></select><select id="completionStatus" aria-label="완료 상태" style="flex:0 0 90px"><option>완료</option></select></div>
 <div class="sg" id="cat"></div>
 <select id="en" style="margin-bottom:8px"></select>
 <div id="etw" hidden style="margin-bottom:8px"><div class="r"><button class="s" id="em">−10분</button><input type="time" id="eta"><button class="s" id="ep">+10분</button></div>
@@ -183,7 +194,7 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <input id="nx" list="dlNext" placeholder="다음 목적지" style="margin-bottom:8px"><datalist id="dl"></datalist><datalist id="dlNext"></datalist>
 <input id="cu" placeholder="직접 입력할 문구 (예: 복귀중 주유하겠습니다.)" style="margin-bottom:8px" hidden>
 <textarea id="out"></textarea>
-<div id="kw2" style="font-size:13px"></div>
+
 <div class="r" style="margin:8px 0 0"><button id="cp">복사</button><button class="s" id="sd">공유</button></div>
 <button class="s" id="rs" style="margin-top:8px;font-size:13px;padding:6px">오늘 보고 기록 초기화 (출발부터 다시)</button></div>
 
@@ -204,17 +215,16 @@ textarea{min-height:90px}.rw{display:flex;justify-content:space-between;gap:6px;
 <div class="r" style="margin:8px 0 0"><button id="ccp">복사</button><button class="s" id="csd">공유</button></div>
 <button class="s" id="crs" style="margin-top:8px;font-size:13px;padding:6px">새로 작성 (입력 비우기)</button></div>
 </div>
-<div class="c"><h2>기록 (업무로그)</h2>
+<details class="c" id="logSection"><summary style="cursor:pointer;color:var(--mu);font-size:13px">기록 (업무로그)</summary>
 <div id="lgs" style="font-size:14px;margin-bottom:8px"></div>
 <div id="recManager" style="font-size:13px;margin-bottom:8px"></div>
 <select id="lf" style="margin-bottom:8px"><option value="json">형식: JSON (집계용)</option><option value="csv">형식: CSV (엑셀에서 열기)</option></select>
 <div class="r"><button id="lsv">저장</button><button class="s" id="lsh">공유</button><button class="s" id="lcp">내용 복사</button></div>
 <div id="lgm" style="font-size:13px;color:var(--mu)"></div>
 <div id="pw" style="font-size:12px;color:var(--mu);margin-top:6px"></div>
-<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mu)">최근 기록 보기</summary><div id="lgl" style="font-size:12px;white-space:pre-wrap;margin-top:6px"></div></details>
-<button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button></div>
+<button class="s" id="ld" style="margin-top:8px;font-size:13px;padding:6px">내보낸 기록 지우기</button></details>
 <details class="c"><summary style="cursor:pointer;color:var(--mu);font-size:13px">변경 내역</summary><div style="font-size:13px;color:var(--mu);margin-top:6px">
-<b>v2.2.2</b> PHP 컨테이너의 NAS HTTPS(TCP 15001) 접근 허용 및 부팅 시 자동 등록 스크립트 적용(재부팅 후 확인 예정)<br>
+<b>v2.3</b> PHP 컨테이너의 NAS HTTPS(TCP 15001) 접근 허용 및 부팅 시 자동 등록 스크립트 적용(재부팅 후 확인 예정)<br>
 <b>v2.2.1</b> 인증 화면 간소화: 계정변경 제거, 로그인·로그아웃 화면 정리 및 로그인 시 인증 영역 숨김<br>
 <b>v2.2</b> 원가산정 날짜 기본값을 다음 영업일로 자동 설정(주말 및 엑셀 공휴일 시트 반영)<br>
 <b>v2.1</b> GitHub Pages 배포, NAS PIN 인증, 사용자별 JSON 기록 동기화 및 오프라인 대기열 추가<br>
@@ -374,7 +384,9 @@ function fillCar(sel){
   $('car').innerHTML=[...m].map(([c,o])=>`<option value="${c}">${c}</option>`).join('')+NEW;
   if(sel)$('car').value=sel;
 }
-function guess(t,e){return /회수/.test(t)?'회수 완료':/설치/.test(t)?'설치 완료':/전달/.test(t)?'전달 완료':/^AS/.test(e||'')?'AS 완료':'납품 완료'}
+function guess(t,e){return /회수/.test(t)?'회수 완료':/일부 설치/.test(t)?'일부 설치 완료':/설치/.test(t)?'설치 완료':/전달/.test(t)?'전달 완료':/^AS/.test(e||'')?'AS 완료':'납품 완료'}
+function setDeliveryType(old){const v=String(old||'');$('deliveryType').value=/^일부 설치/.test(v)?'일부 설치':/^설치/.test(v)?'설치':/^회수/.test(v)?'회수':/^전달/.test(v)?'전달':/^AS/.test(v)?'AS':'납품'}
+function legacyStatus(){return `${$('deliveryType').value} ${$('completionStatus').value}`}
 function onName(){
   const name=$('nm').value;LS('me',name);
   const rows=cur().rows.filter(r=>r.p.includes(name));
@@ -533,18 +545,18 @@ function pick(){
   enManual=false;
   const s=ST[idx];
   if(!s){$('org').value='';$('nx').value='';enOpts(autoEn())}
-  else{$('org').value=s.org;$('stt').value=s.st;$('nx').value=ST[idx+1]?ST[idx+1].org:'';enOpts(autoEn())}
+  else{$('org').value=s.org;setDeliveryType(s.st);$('completionStatus').value='완료';$('nx').value=ST[idx+1]?ST[idx+1].org:'';enOpts(autoEn())}
   compose();
 }
 const kmh=()=>LG('kmh')||{};
 function chk(){
   const v=$('km').value.trim(),c=$('car').value,p=kmh()[c];let m='',bad=false;
-  if(p){m=`이전 ${p.km}km (${p.d})`;
+  if(p){m=`이전 ${Number(p.km).toLocaleString('en-US')}km (${p.d})`;
     if(/^\d+$/.test(v)){const d=+v-p.km;
-      if(d<=0){m=`⚠ 이전 보고 ${p.km}km (${p.d})보다 ${d===0?'같습니다':'작습니다'}. 계기판을 다시 확인하세요.`;bad=true}
+      if(d<=0){m=`⚠ 이전 보고 ${Number(p.km).toLocaleString('en-US')}km (${p.d})보다 ${d===0?'같습니다':'작습니다'}. 계기판을 다시 확인하세요.`;bad=true}
       else if(String(p.km).length!==v.length){m=`⚠ 자릿수가 이전 ${p.km}km와 다릅니다. 인식 오류인지 확인하세요.`;bad=true}
-      else{m=`이전 ${p.km}km (${p.d}) 대비 +${d}km`;if(d>1000){m+=' ⚠ 증가폭이 큽니다';bad=true}}}}
-  [$('kw'),$('kw2')].forEach(e=>{e.textContent=m;e.style.color=bad?'#d93025':'var(--mu)'});
+      else{m=`이전 ${Number(p.km).toLocaleString('en-US')}km (${p.d}) 대비 +${d.toLocaleString('en-US')}km`;if(d>1000){m+=' ⚠ 증가폭이 큽니다';bad=true}}}}
+  $('kw').textContent=m;$('kw').style.color=bad?'#d93025':'var(--mu)';
   $('kc').hidden=!p;
 }
 function saveKm(){const v=$('km').value.trim(),c=$('car').value;if(!/^\d+$/.test(v)||!c||c==='__new')return;
@@ -553,7 +565,7 @@ function saveKm(){const v=$('km').value.trim(),c=$('car').value;if(!/^\d+$/.test
 $('kc').onclick=()=>{const h=kmh();delete h[$('car').value];LS('kmh',h);chk()};
 function compose(){
   chk();
-  const tail=`-${[$('nm').value,$('nm2').value,...extraValues()].filter(x=>x&&x!=='__new').join(', ')}(${$('car').value==='__new'?'':$('car').value}-${$('km').value.trim()})`,o=$('org').value.trim(),nx=$('nx').value.trim(),en=$('en').value;
+  const tail=`-${[$('nm').value,$('nm2').value,...extraValues()].filter(x=>x&&x!=='__new').join(', ')}(${$('car').value==='__new'?'':$('car').value}-${/^\\d+$/.test($('km').value.trim())?Number($('km').value.trim()).toLocaleString('en-US'):$('km').value.trim()})`,o=$('org').value.trim(),nx=$('nx').value.trim(),en=$('en').value;
   $('cu').hidden=en!=='직접';$('etw').hidden=en!=='복귀예정';
   $('pw1').hidden=en!=='원흥상차';$('pw2').hidden=!(en==='원흥전달'||en==='원흥하차');$('pc').hidden=en!=='화물하차';
   if(en==='복귀예정'&&!$('eta').value)$('eta').value=defEta();
@@ -565,8 +577,9 @@ function compose(){
   if(['복귀했습니다.','복귀중 현장 퇴근하겠습니다.','복귀중 식사후 현장 퇴근하겠습니다.'].includes(en)){$('out').value=`${en}\n${tail}`;return}
   if(en==='출발하겠습니다.'||en==='대기하겠습니다.'){$('out').value=`${o?o+' ':''}${en}\n${tail}`;return}
   const end=en==='이동'?`${nx||'(다음 목적지)'} 이동하겠습니다.`:en==='직접'?$('cu').value.trim():en;
-  $('out').value=`${o?o+' '+$('stt').value+'. ':''}${end}\n${tail}`;
+  $('out').value=`${o?o+' '+legacyStatus()+'. ':''}${end}\n${tail}`;
 }
+$('pickFile').onclick=()=>$('f').click();
 $('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{load(parse(XLSX.read(await f.arrayBuffer(),{type:'array'})),f.name)}catch(x){$('fi').textContent='파일을 읽지 못했습니다: '+x.message}};
 $('sh').onchange=()=>{dT=false;fillNames();if(!$('p2').hidden)syncCost()};
@@ -599,7 +612,7 @@ $('xb').onclick=()=>{
   $('xi').value='';$('xi').placeholder='추가할 이름';
   compose();if(!$('p2').hidden)syncCost();
 };
-['org','stt','nx','km','en','cu','eta','nv'].forEach(i=>$(i).oninput=()=>{if(i==='en'){enManual=true;prep()}if(i==='km'){LS('km',$('km').value);if(!enManual)enOpts(autoEn())}compose()});
+['org','deliveryType','completionStatus','nx','km','en','cu','eta','nv'].forEach(i=>$(i).oninput=()=>{if(i==='en'){enManual=true;prep()}if(i==='km'){LS('km',$('km').value);if(!enManual)enOpts(autoEn())}compose()});
 $('cp').onclick=async()=>{saveKm();const en0=$('en').value,t=$('out').value,p=$('cu').value.trim();
   if($('en').value==='직접'&&p){const a=LG('ph')||[];if(!a.includes(p)){a.push(p);LS('ph',a)}enOpts(p);$('cu').value='';compose();$('out').value=t}
   try{await navigator.clipboard.writeText(t)}catch(e){$('out').select();document.execCommand('copy')}
@@ -710,14 +723,13 @@ function addLog(e){
   L.push(e);LS('log',L);queueRecord('upsert',e);lgUI();syncRecords();
 }
 function logMove(text,en0){const k=$('km').value.trim(),sa=STAND.includes(en0);
-  addLog({t:'move',sheet:$('sh').value,name:$('nm').value,name2:$('nm2').value,extraNames:extraValues(),car:$('car').value,km:/^\d+$/.test(k)?+k:null,org:sa?null:$('org').value.trim(),st:sa?null:$('stt').value,en:en0,nx:sa?null:$('nx').value.trim(),text})}
+  addLog({t:'move',sheet:$('sh').value,name:$('nm').value,name2:$('nm2').value,extraNames:extraValues(),car:$('car').value,km:/^\d+$/.test(k)?+k:null,org:sa?null:$('org').value.trim(),st:sa?null:legacyStatus(),en:en0,nx:sa?null:$('nx').value.trim(),text})}
 function logCost(text){
   addLog({t:'cost',sheet:$('sh').value,date:$('cd').value.trim(),name:$('nm').value,name2:$('nm2').value,extraNames:extraValues(),car:$('car').value,text,blocks:JSON.parse(JSON.stringify(B)).map(b=>{delete b.dirty;return b})})}
 function lgUI(){
   const all=LG('log')||[];let changed=false;all.forEach(e=>{if(!e.uid){e.uid=makeUid();changed=true}});if(changed)LS('log',all);
   const a=getAuth(),L=a?all.filter(e=>e.name===a.name&&String(e.car||'')===String(a.car)):all,ym=stamp().slice(0,7);
   $('lgs').textContent=`이번 달 ${L.filter(e=>e.ts.startsWith(ym)).length}건 · 미내보냄 ${L.filter(e=>!e.x).length}건`;
-  $('lgl').textContent=L.slice(-15).reverse().map(e=>`${e.ts.slice(5,16)} ${e.t==='move'?'이동':'원가'} ${e.text.replace(/\n/g,' / ')}`).join('\n')||'기록 없음';
   renderRecordManager();
 }
 function buildLog(fmt){
